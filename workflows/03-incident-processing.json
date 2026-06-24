@@ -1,0 +1,19 @@
+{
+  "name": "GRC - Incident Processing",
+  "active": false,
+  "nodes": [
+    {"id": "trigger", "name": "SOC Incident Trigger", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {}},
+    {"id": "read", "name": "Read incidents.json", "type": "n8n-nodes-base.readBinaryFile", "typeVersion": 1, "position": [260, 0], "parameters": {"filePath": "/data/incidents.json"}},
+    {"id": "python", "name": "Map Incident Controls", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [520, 0], "parameters": {"command": "python /scripts/control_mapper.py"}},
+    {"id": "api", "name": "POST Incident Import", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4, "position": [780, 0], "parameters": {"method": "POST", "url": "http://api:8000/import", "sendBody": true}},
+    {"id": "report", "name": "Generate Incident Evidence", "type": "n8n-nodes-base.writeBinaryFile", "typeVersion": 1, "position": [1040, 0], "parameters": {"fileName": "/tmp/grc-incident-evidence.json"}}
+  ],
+  "connections": {
+    "SOC Incident Trigger": {"main": [[{"node": "Read incidents.json", "type": "main", "index": 0}]]},
+    "Read incidents.json": {"main": [[{"node": "Map Incident Controls", "type": "main", "index": 0}]]},
+    "Map Incident Controls": {"main": [[{"node": "POST Incident Import", "type": "main", "index": 0}]]},
+    "POST Incident Import": {"main": [[{"node": "Generate Incident Evidence", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "tags": ["grc", "incident-response", "soc"]
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "risk_id": "RISK-001",
+    "title": "Compromise of customer portal leading to personal data exposure",
+    "asset_id": "AST-WEB-003",
+    "threat_id": "THR-001",
+    "impact": 5,
+    "likelihood": 4,
+    "inherent_score": 20,
+    "rating": "Critical",
+    "treatment": "Mitigate",
+    "owner": "Digital Security Lead",
+    "linked_controls": ["A.8.8", "DE.CM-09"]
+  },
+  {
+    "risk_id": "RISK-002",
+    "title": "Privilege misuse against identity infrastructure",
+    "asset_id": "AST-IAM-002",
+    "threat_id": "THR-002",
+    "impact": 5,
+    "likelihood": 3,
+    "inherent_score": 15,
+    "rating": "High",
+    "treatment": "Reduce",
+    "owner": "IAM Lead",
+    "linked_controls": ["A.5.15", "PR.AA-01"]
+  },
+  {
+    "risk_id": "RISK-003",
+    "title": "Incomplete evidence collection for ISO 27001 surveillance audit",
+    "asset_id": "AST-DB-004",
+    "threat_id": "THR-003",
+    "impact": 3,
+    "likelihood": 3,
+    "inherent_score": 9,
+    "rating": "Medium",
+    "treatment": "Improve",
+    "owner": "GRC Manager",
+    "linked_controls": ["A.5.15", "EBIOS-SR-01"]
+  }
+]

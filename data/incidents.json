@@ -1,0 +1,35 @@
+[
+  {
+    "incident_id": "INC-2026-042",
+    "title": "Suspicious privileged authentication sequence",
+    "asset_id": "AST-IAM-002",
+    "category": "Identity",
+    "severity": "High",
+    "status": "Contained",
+    "detected_by": "SIEM",
+    "opened_at": "2026-06-08T07:31:00Z",
+    "mapped_controls": ["A.5.15", "PR.AA-01"]
+  },
+  {
+    "incident_id": "INC-2026-051",
+    "title": "Customer portal web scanning campaign",
+    "asset_id": "AST-WEB-003",
+    "category": "Reconnaissance",
+    "severity": "Medium",
+    "status": "Monitoring",
+    "detected_by": "WAF",
+    "opened_at": "2026-06-17T14:22:00Z",
+    "mapped_controls": ["A.8.16", "DE.CM-09"]
+  },
+  {
+    "incident_id": "INC-2026-058",
+    "title": "Unauthorized data export attempt blocked",
+    "asset_id": "AST-DB-004",
+    "category": "Data Loss Prevention",
+    "severity": "Medium",
+    "status": "Resolved",
+    "detected_by": "DLP",
+    "opened_at": "2026-06-19T09:11:00Z",
+    "mapped_controls": ["A.8.12", "PR.DS-01"]
+  }
+]

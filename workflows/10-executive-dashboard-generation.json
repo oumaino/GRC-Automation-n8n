@@ -1,0 +1,19 @@
+{
+  "name": "GRC - Executive Dashboard Generation",
+  "active": false,
+  "nodes": [
+    {"id": "trigger", "name": "Executive Dashboard Trigger", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {"rule": {"interval": [{"field": "hours", "hoursInterval": 24}]}}},
+    {"id": "read", "name": "Read enterprise datasets", "type": "n8n-nodes-base.readBinaryFile", "typeVersion": 1, "position": [260, 0], "parameters": {"filePath": "/data/risks.json"}},
+    {"id": "python", "name": "Aggregate Executive KPIs", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [520, 0], "parameters": {"command": "python /scripts/dashboard_generator.py"}},
+    {"id": "api", "name": "POST Executive Metrics", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4, "position": [780, 0], "parameters": {"method": "POST", "url": "http://api:8000/import", "sendBody": true}},
+    {"id": "report", "name": "Write Executive Evidence", "type": "n8n-nodes-base.writeBinaryFile", "typeVersion": 1, "position": [1040, 0], "parameters": {"fileName": "/tmp/grc-executive-dashboard-evidence.json"}}
+  ],
+  "connections": {
+    "Executive Dashboard Trigger": {"main": [[{"node": "Read enterprise datasets", "type": "main", "index": 0}]]},
+    "Read enterprise datasets": {"main": [[{"node": "Aggregate Executive KPIs", "type": "main", "index": 0}]]},
+    "Aggregate Executive KPIs": {"main": [[{"node": "POST Executive Metrics", "type": "main", "index": 0}]]},
+    "POST Executive Metrics": {"main": [[{"node": "Write Executive Evidence", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "tags": ["executive-dashboard", "grafana", "board-reporting"]
+}

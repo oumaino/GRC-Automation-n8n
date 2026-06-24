@@ -1,0 +1,14 @@
+{
+  "title": "GRC Automation - EBIOS Scenarios",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["grc", "ebios-rm", "risk-analysis"],
+  "panels": [
+    {
+      "type": "table",
+      "title": "Strategic Scenarios",
+      "gridPos": {"x": 0, "y": 0, "w": 24, "h": 8},
+      "targets": [{"refId": "A", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select threat_id, scenario, linked_risk, workshop from ebios_scenarios;"}]
+    }
+  ]
+}

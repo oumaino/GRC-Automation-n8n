@@ -1,0 +1,26 @@
+[
+  {
+    "threat_id": "THR-001",
+    "name": "External exploitation of public-facing application",
+    "source": "Cybercriminal",
+    "motivation": "Data theft",
+    "mitre_tactics": ["Initial Access", "Execution"],
+    "ebios_scenario": "Attack path through exposed web services"
+  },
+  {
+    "threat_id": "THR-002",
+    "name": "Credential theft and privilege escalation",
+    "source": "Advanced threat actor",
+    "motivation": "Persistence",
+    "mitre_tactics": ["Credential Access", "Privilege Escalation"],
+    "ebios_scenario": "Compromise of privileged accounts"
+  },
+  {
+    "threat_id": "THR-003",
+    "name": "Audit non-conformity due to missing evidence",
+    "source": "Process weakness",
+    "motivation": "Compliance failure",
+    "mitre_tactics": [],
+    "ebios_scenario": "Control evidence gap impacts certification"
+  }
+]

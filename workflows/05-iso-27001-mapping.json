@@ -1,0 +1,19 @@
+{
+  "name": "GRC - ISO 27001 Mapping",
+  "active": false,
+  "nodes": [
+    {"id": "trigger", "name": "Control Mapping Trigger", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {}},
+    {"id": "read", "name": "Read controls.json", "type": "n8n-nodes-base.readBinaryFile", "typeVersion": 1, "position": [260, 0], "parameters": {"filePath": "/data/controls.json"}},
+    {"id": "python", "name": "Map ISO Controls to Risks", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [520, 0], "parameters": {"command": "python /scripts/control_mapper.py"}},
+    {"id": "api", "name": "POST Compliance Update", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4, "position": [780, 0], "parameters": {"method": "POST", "url": "http://api:8000/import", "sendBody": true}},
+    {"id": "report", "name": "Write ISO Evidence", "type": "n8n-nodes-base.writeBinaryFile", "typeVersion": 1, "position": [1040, 0], "parameters": {"fileName": "/tmp/grc-iso27001-evidence.json"}}
+  ],
+  "connections": {
+    "Control Mapping Trigger": {"main": [[{"node": "Read controls.json", "type": "main", "index": 0}]]},
+    "Read controls.json": {"main": [[{"node": "Map ISO Controls to Risks", "type": "main", "index": 0}]]},
+    "Map ISO Controls to Risks": {"main": [[{"node": "POST Compliance Update", "type": "main", "index": 0}]]},
+    "POST Compliance Update": {"main": [[{"node": "Write ISO Evidence", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "tags": ["iso27001", "compliance", "audit"]
+}

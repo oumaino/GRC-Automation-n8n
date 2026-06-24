@@ -1,0 +1,52 @@
+[
+  {
+    "control_id": "A.5.15",
+    "framework": "ISO 27001:2022",
+    "name": "Access control",
+    "domain": "Organizational",
+    "status": "Implemented",
+    "maturity": 4,
+    "owner": "IAM Lead",
+    "evidence": "Quarterly access review export"
+  },
+  {
+    "control_id": "A.8.8",
+    "framework": "ISO 27001:2022",
+    "name": "Management of technical vulnerabilities",
+    "domain": "Technological",
+    "status": "Partially Implemented",
+    "maturity": 3,
+    "owner": "Vulnerability Manager",
+    "evidence": "Patch SLA dashboard"
+  },
+  {
+    "control_id": "PR.AA-01",
+    "framework": "NIST CSF 2.0",
+    "name": "Identities and credentials are managed",
+    "domain": "Protect",
+    "status": "Implemented",
+    "maturity": 4,
+    "owner": "IAM Lead",
+    "evidence": "MFA coverage report"
+  },
+  {
+    "control_id": "DE.CM-09",
+    "framework": "NIST CSF 2.0",
+    "name": "External service provider activity is monitored",
+    "domain": "Detect",
+    "status": "Planned",
+    "maturity": 2,
+    "owner": "SOC Manager",
+    "evidence": "Supplier monitoring backlog"
+  },
+  {
+    "control_id": "EBIOS-SR-01",
+    "framework": "EBIOS RM",
+    "name": "Strategic scenario validation",
+    "domain": "Risk Analysis",
+    "status": "Implemented",
+    "maturity": 3,
+    "owner": "RSSI",
+    "evidence": "Risk workshop minutes"
+  }
+]

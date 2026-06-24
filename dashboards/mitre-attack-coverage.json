@@ -1,0 +1,20 @@
+{
+  "title": "GRC Automation - MITRE ATT&CK Coverage",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["grc", "mitre-attack", "threat-informed-defense"],
+  "panels": [
+    {
+      "type": "barchart",
+      "title": "Mapped Techniques by Finding Count",
+      "gridPos": {"x": 0, "y": 0, "w": 18, "h": 8},
+      "targets": [{"refId": "A", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select technique_id, mapped_findings from attack_coverage order by mapped_findings desc;"}]
+    },
+    {
+      "type": "stat",
+      "title": "Technique Coverage",
+      "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4},
+      "targets": [{"refId": "B", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select count(distinct technique_id) from attack_coverage;"}]
+    }
+  ]
+}

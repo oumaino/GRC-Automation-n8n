@@ -1,0 +1,19 @@
+{
+  "name": "GRC - Asset Import",
+  "active": false,
+  "nodes": [
+    {"id": "trigger", "name": "Daily Asset Sync Trigger", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {"rule": {"interval": [{"field": "hours", "hoursInterval": 24}]}}},
+    {"id": "read", "name": "Read assets.json", "type": "n8n-nodes-base.readBinaryFile", "typeVersion": 1, "position": [260, 0], "parameters": {"filePath": "/data/assets.json"}},
+    {"id": "python", "name": "Normalize Asset Inventory", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [520, 0], "parameters": {"command": "python /scripts/asset_importer.py"}},
+    {"id": "api", "name": "POST Asset Import", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4, "position": [780, 0], "parameters": {"method": "POST", "url": "http://api:8000/import", "sendBody": true}},
+    {"id": "evidence", "name": "Write Asset Evidence", "type": "n8n-nodes-base.writeBinaryFile", "typeVersion": 1, "position": [1040, 0], "parameters": {"fileName": "/tmp/grc-asset-import-evidence.json"}}
+  ],
+  "connections": {
+    "Daily Asset Sync Trigger": {"main": [[{"node": "Read assets.json", "type": "main", "index": 0}]]},
+    "Read assets.json": {"main": [[{"node": "Normalize Asset Inventory", "type": "main", "index": 0}]]},
+    "Normalize Asset Inventory": {"main": [[{"node": "POST Asset Import", "type": "main", "index": 0}]]},
+    "POST Asset Import": {"main": [[{"node": "Write Asset Evidence", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "tags": ["grc", "asset-management", "security-automation"]
+}

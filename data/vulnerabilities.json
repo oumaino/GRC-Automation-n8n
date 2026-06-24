@@ -1,0 +1,50 @@
+[
+  {
+    "vulnerability_id": "VULN-2026-001",
+    "asset_id": "AST-WEB-003",
+    "cve": "CVE-2025-53770",
+    "title": "Remote code execution exposure in web tier",
+    "severity": "Critical",
+    "cvss": 9.8,
+    "status": "Open",
+    "discovered_at": "2026-06-07",
+    "sla_due": "2026-06-14",
+    "attack_techniques": ["T1190", "T1059"]
+  },
+  {
+    "vulnerability_id": "VULN-2026-002",
+    "asset_id": "AST-IAM-002",
+    "cve": "CVE-2024-49112",
+    "title": "LDAP service denial of service risk",
+    "severity": "High",
+    "cvss": 8.1,
+    "status": "In Progress",
+    "discovered_at": "2026-06-10",
+    "sla_due": "2026-06-24",
+    "attack_techniques": ["T1003", "T1558"]
+  },
+  {
+    "vulnerability_id": "VULN-2026-003",
+    "asset_id": "AST-ERP-001",
+    "cve": "CVE-2023-28761",
+    "title": "Unpatched perimeter appliance dependency",
+    "severity": "High",
+    "cvss": 7.8,
+    "status": "Accepted",
+    "discovered_at": "2026-05-26",
+    "sla_due": "2026-06-26",
+    "attack_techniques": ["T1190"]
+  },
+  {
+    "vulnerability_id": "VULN-2026-004",
+    "asset_id": "AST-END-005",
+    "cve": "CVE-2025-21298",
+    "title": "Endpoint privilege escalation exposure",
+    "severity": "Medium",
+    "cvss": 6.5,
+    "status": "Open",
+    "discovered_at": "2026-06-12",
+    "sla_due": "2026-07-12",
+    "attack_techniques": ["T1068"]
+  }
+]

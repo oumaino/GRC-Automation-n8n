@@ -1,0 +1,20 @@
+{
+  "title": "GRC Automation - Asset Criticality",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["grc", "asset-management"],
+  "panels": [
+    {
+      "type": "piechart",
+      "title": "Assets by Criticality",
+      "gridPos": {"x": 0, "y": 0, "w": 10, "h": 8},
+      "targets": [{"refId": "A", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select criticality, count(*) from assets group by criticality;"}]
+    },
+    {
+      "type": "table",
+      "title": "Critical Business Services",
+      "gridPos": {"x": 10, "y": 0, "w": 14, "h": 8},
+      "targets": [{"refId": "B", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select asset_id, name, owner, business_unit, data_classification from assets where criticality in ('Critical', 'High');"}]
+    }
+  ]
+}

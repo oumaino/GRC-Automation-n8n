@@ -1,0 +1,19 @@
+{
+  "name": "GRC - EBIOS RM Processing",
+  "active": false,
+  "nodes": [
+    {"id": "trigger", "name": "EBIOS Workshop Trigger", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {}},
+    {"id": "read", "name": "Read threats.json", "type": "n8n-nodes-base.readBinaryFile", "typeVersion": 1, "position": [260, 0], "parameters": {"filePath": "/data/threats.json"}},
+    {"id": "python", "name": "Build EBIOS Scenarios", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [520, 0], "parameters": {"command": "python /scripts/ebios_engine.py"}},
+    {"id": "api", "name": "POST EBIOS Scenarios", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4, "position": [780, 0], "parameters": {"method": "POST", "url": "http://api:8000/import", "sendBody": true}},
+    {"id": "report", "name": "Write EBIOS Evidence", "type": "n8n-nodes-base.writeBinaryFile", "typeVersion": 1, "position": [1040, 0], "parameters": {"fileName": "/tmp/grc-ebios-evidence.json"}}
+  ],
+  "connections": {
+    "EBIOS Workshop Trigger": {"main": [[{"node": "Read threats.json", "type": "main", "index": 0}]]},
+    "Read threats.json": {"main": [[{"node": "Build EBIOS Scenarios", "type": "main", "index": 0}]]},
+    "Build EBIOS Scenarios": {"main": [[{"node": "POST EBIOS Scenarios", "type": "main", "index": 0}]]},
+    "POST EBIOS Scenarios": {"main": [[{"node": "Write EBIOS Evidence", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "tags": ["ebios-rm", "risk-analysis", "rssi"]
+}

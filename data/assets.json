@@ -1,0 +1,62 @@
+[
+  {
+    "asset_id": "AST-ERP-001",
+    "name": "SAP Finance ERP",
+    "type": "Application",
+    "owner": "Finance",
+    "business_unit": "Corporate",
+    "environment": "Production",
+    "criticality": "Critical",
+    "data_classification": "Confidential",
+    "location": "Paris DC",
+    "tags": ["SOX", "ISO27001", "PCI-DSS"]
+  },
+  {
+    "asset_id": "AST-IAM-002",
+    "name": "Active Directory Domain Services",
+    "type": "Identity",
+    "owner": "IT Operations",
+    "business_unit": "Infrastructure",
+    "environment": "Production",
+    "criticality": "Critical",
+    "data_classification": "Restricted",
+    "location": "Hybrid",
+    "tags": ["IAM", "Tier0"]
+  },
+  {
+    "asset_id": "AST-WEB-003",
+    "name": "Customer Portal",
+    "type": "Web Application",
+    "owner": "Digital",
+    "business_unit": "Customer Experience",
+    "environment": "Production",
+    "criticality": "High",
+    "data_classification": "Personal Data",
+    "location": "Cloud EU-West",
+    "tags": ["GDPR", "External"]
+  },
+  {
+    "asset_id": "AST-DB-004",
+    "name": "Risk Data Warehouse",
+    "type": "Database",
+    "owner": "Security GRC",
+    "business_unit": "Risk",
+    "environment": "Production",
+    "criticality": "High",
+    "data_classification": "Confidential",
+    "location": "Cloud EU-West",
+    "tags": ["GRC", "Reporting"]
+  },
+  {
+    "asset_id": "AST-END-005",
+    "name": "Executive Laptops Fleet",
+    "type": "Endpoint Fleet",
+    "owner": "Workplace",
+    "business_unit": "Corporate",
+    "environment": "Managed",
+    "criticality": "Medium",
+    "data_classification": "Internal",
+    "location": "Global",
+    "tags": ["EDR", "MDM"]
+  }
+]

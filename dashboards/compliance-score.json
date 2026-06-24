@@ -1,0 +1,20 @@
+{
+  "title": "GRC Automation - Compliance Score",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["grc", "compliance", "iso27001"],
+  "panels": [
+    {
+      "type": "gauge",
+      "title": "Control Implementation Rate",
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 6},
+      "targets": [{"refId": "A", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select implemented_controls * 100 / total_controls from compliance_kpis;"}]
+    },
+    {
+      "type": "barchart",
+      "title": "Controls by Framework",
+      "gridPos": {"x": 8, "y": 0, "w": 16, "h": 6},
+      "targets": [{"refId": "B", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select framework, count(*) from controls group by framework;"}]
+    }
+  ]
+}

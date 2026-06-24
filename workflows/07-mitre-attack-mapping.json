@@ -1,0 +1,19 @@
+{
+  "name": "GRC - MITRE ATT&CK Mapping",
+  "active": false,
+  "nodes": [
+    {"id": "trigger", "name": "ATT&CK Coverage Trigger", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {"rule": {"interval": [{"field": "weeks", "weeksInterval": 1}]}}},
+    {"id": "read", "name": "Read vulnerabilities.json", "type": "n8n-nodes-base.readBinaryFile", "typeVersion": 1, "position": [260, 0], "parameters": {"filePath": "/data/vulnerabilities.json"}},
+    {"id": "python", "name": "Map ATT&CK Techniques", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [520, 0], "parameters": {"command": "python /scripts/attack_mapper.py"}},
+    {"id": "api", "name": "POST ATT&CK Coverage", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4, "position": [780, 0], "parameters": {"method": "POST", "url": "http://api:8000/import", "sendBody": true}},
+    {"id": "report", "name": "Write ATT&CK Evidence", "type": "n8n-nodes-base.writeBinaryFile", "typeVersion": 1, "position": [1040, 0], "parameters": {"fileName": "/tmp/grc-attack-coverage-evidence.json"}}
+  ],
+  "connections": {
+    "ATT&CK Coverage Trigger": {"main": [[{"node": "Read vulnerabilities.json", "type": "main", "index": 0}]]},
+    "Read vulnerabilities.json": {"main": [[{"node": "Map ATT&CK Techniques", "type": "main", "index": 0}]]},
+    "Map ATT&CK Techniques": {"main": [[{"node": "POST ATT&CK Coverage", "type": "main", "index": 0}]]},
+    "POST ATT&CK Coverage": {"main": [[{"node": "Write ATT&CK Evidence", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "tags": ["mitre-attack", "coverage", "threat-informed-defense"]
+}

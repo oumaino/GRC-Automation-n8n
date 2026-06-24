@@ -1,0 +1,19 @@
+{
+  "name": "GRC - Weekly RSSI Report",
+  "active": false,
+  "nodes": [
+    {"id": "trigger", "name": "Monday RSSI Trigger", "type": "n8n-nodes-base.scheduleTrigger", "typeVersion": 1, "position": [0, 0], "parameters": {"rule": {"interval": [{"field": "weeks", "weeksInterval": 1}]}}},
+    {"id": "read", "name": "Read risks.json", "type": "n8n-nodes-base.readBinaryFile", "typeVersion": 1, "position": [260, 0], "parameters": {"filePath": "/data/risks.json"}},
+    {"id": "python", "name": "Generate RSSI Narrative", "type": "n8n-nodes-base.executeCommand", "typeVersion": 1, "position": [520, 0], "parameters": {"command": "python /scripts/report_generator.py"}},
+    {"id": "api", "name": "POST RSSI Report Metadata", "type": "n8n-nodes-base.httpRequest", "typeVersion": 4, "position": [780, 0], "parameters": {"method": "POST", "url": "http://api:8000/import", "sendBody": true}},
+    {"id": "report", "name": "Write Weekly Report", "type": "n8n-nodes-base.writeBinaryFile", "typeVersion": 1, "position": [1040, 0], "parameters": {"fileName": "/tmp/grc-weekly-rssi-report.json"}}
+  ],
+  "connections": {
+    "Monday RSSI Trigger": {"main": [[{"node": "Read risks.json", "type": "main", "index": 0}]]},
+    "Read risks.json": {"main": [[{"node": "Generate RSSI Narrative", "type": "main", "index": 0}]]},
+    "Generate RSSI Narrative": {"main": [[{"node": "POST RSSI Report Metadata", "type": "main", "index": 0}]]},
+    "POST RSSI Report Metadata": {"main": [[{"node": "Write Weekly Report", "type": "main", "index": 0}]]}
+  },
+  "settings": {"executionOrder": "v1"},
+  "tags": ["rssi", "reporting", "executive-communication"]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "GRC Automation - Risk Heatmap",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["grc", "risk", "rssi"],
+  "panels": [
+    {
+      "type": "heatmap",
+      "title": "Impact x Likelihood Distribution",
+      "gridPos": {"x": 0, "y": 0, "w": 14, "h": 8},
+      "targets": [{"refId": "A", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select likelihood, impact, count(*) from risks group by likelihood, impact;"}]
+    },
+    {
+      "type": "stat",
+      "title": "Critical Risks",
+      "gridPos": {"x": 14, "y": 0, "w": 10, "h": 4},
+      "targets": [{"refId": "B", "datasource": {"type": "postgres", "uid": "grc-postgres"}, "rawSql": "select count(*) from risks where rating = 'Critical';"}]
+    }
+  ]
+}
